@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatsApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h3>CHATSAPP</h3>
+
+    <form method="get" action="/chats/new">
+        <button class="btn">Add New</button>
+    </form>
+    <br>
+    <div class="Container">
+        <%for(chat of chats){%>
+            <div class="chatBox">
+                <p>FROM : <i>
+                        <%= chat.from%>
+                    </i>
+                </p>
+                <div>
+                    Message :
+                    <br>
+                    <textarea class="msgBox" name="" id=""><%= chat.msg%></textarea>
+                    <form method="get" action="/chats/<%= chat.id%>/edit">
+                        <button>Edit</button>
+                    </form>
+                    <form method="POST" action="/chats/<%= chat.id %>?_method=DELETE">
+                        <button>Del CHAT</button>
+                    </form>
+                </div>
+                <p>TO : <i>
+                        <%= chat.to%>
+                    </i>
+                </p>
+                <p>
+                    <%= chat.Created_AT.toString().split(" ")[4]%>
+                </p>
+               
+
+            </div>
+            <br>
+            <% } %>
+    </div>
+
+
+
+
+</body>
+
+</html>
